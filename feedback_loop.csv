@@ -1,0 +1,14 @@
+timestamp,text,predicted_label,scam_prob,confidence,category,risk_level
+2026-01-12T00:51:38.535712,आपका खाता ब्लॉक हो गया है। तुरंत KYC अपडेट करें: bit.ly/kyc-urgent,scam,0.8686,86.86,KYC_Scam,Critical
+2026-01-12T00:58:07.269220,http://192.168.1.55/login/bank,legit,0.4441,55.59,Legitimate,Medium
+2026-01-12T00:58:29.250458,"Congratulations! You have won a lottery of Rs. 50,000. Pay Rs. 500 registration fee to claim now. Call 9999999999",scam,0.9853,98.53,Job_Scam,Critical
+2026-01-12T01:02:31.372302,URGENT! Your SBI account is blocked due to missing KYC. Click here immediately: http://bit.ly/sbi-verify-now to avoid suspension.,scam,0.9828,98.28,UPI_Banking_Fraud,Critical
+2026-01-12T01:02:42.858865,உங்கள் UPI கணக்கு தடுக்கப்பட்டது. உடனடியாக சரிபார்க்கவும்: paytm-verify.tk,scam,0.9763,97.63,UPI_Banking_Fraud,Critical
+2026-01-12T01:04:10.463152,"Congratulations! You have won a lottery of Rs. 50,000. Pay Rs. 500 registration fee to claim now. Call 9999999999",scam,0.9853,98.53,Job_Scam,Critical
+2026-01-12T01:16:28.295050,URGENT! Your SBI account is blocked due to missing KYC. Click here immediately: http://bit.ly/sbi-verify-now to avoid suspension.,scam,0.9828,98.28,UPI_Banking_Fraud,Critical
+2026-01-12T01:16:38.273738,http://192.168.1.55/login/bank,legit,0.4441,55.59,Legitimate,Medium
+2026-01-12T01:58:44.039603,Click here to win free money,scam,0.8495,84.95,General_Suspicious_Activity,High
+2026-01-12T01:58:51.004012,Limited time offer - act now,legit,0.183,81.7,Legitimate,Low
+2026-01-12T02:05:44.690521,Congratulations! You have won a free iPhone. Click here to claim,scam,0.9606,96.06,Lottery_Prize_Scam,Critical
+2026-01-12T02:12:14.354262,URGENT! Your SBI account is blocked due to missing KYC. Click here immediately: http://bit.ly/sbi-verify-now to avoid suspension.,scam,0.9828,98.28,UPI_Banking_Fraud,Critical
+2026-01-12T02:16:16.292694,"Reminder: You are eligible to claim 20+ OTT subscriptions with your Airtel plan, including SonyLiv, Aha & Hoichoi.Watch Now https://i.airtel.in/Watchnow1",scam,0.9764,97.64,Lottery_Prize_Scam,Critical

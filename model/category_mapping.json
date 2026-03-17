@@ -1,0 +1,11 @@
+{
+  "Legitimate": 0,
+  "UPI_Banking_Fraud": 1,
+  "KYC_Scam": 2,
+  "Job_Scam": 3,
+  "Lottery_Prize_Scam": 4,
+  "Phishing_Identity_Theft": 5,
+  "Impersonation_Scam": 6,
+  "Romance_Relationship_Scam": 7,
+  "General_Suspicious_Activity": 8
+}

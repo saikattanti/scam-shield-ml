@@ -1,0 +1,20 @@
+{
+  "total_samples": 614,
+  "scam_samples": 414,
+  "legitimate_samples": 200,
+  "train_samples": 521,
+  "val_samples": 93,
+  "epochs": 5,
+  "model_type": "DistilBERT",
+  "categories": [
+    "Legitimate",
+    "UPI_Banking_Fraud",
+    "KYC_Scam",
+    "Job_Scam",
+    "Lottery_Prize_Scam",
+    "Phishing_Identity_Theft",
+    "Impersonation_Scam",
+    "Romance_Relationship_Scam",
+    "General_Suspicious_Activity"
+  ]
+}
