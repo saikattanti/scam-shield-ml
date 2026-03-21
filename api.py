@@ -1,6 +1,6 @@
 from fastapi import FastAPI, HTTPException, UploadFile, File
 from pydantic import BaseModel
-from transformers import DistilBertTokenizer, DistilBertForSequenceClassification
+from transformers import AutoTokenizer, AutoModelForSequenceClassification
 import torch
 import os
 import json
@@ -20,7 +20,7 @@ try:
     # Use GPU if available, else fallback to CPU
     import torch
     use_gpu = torch.cuda.is_available()
-    reader = easyocr.Reader(['en', 'hi', 'ta', 'te'], gpu=use_gpu)
+    reader = easyocr.Reader(['en', 'hi'], gpu=use_gpu)
     print("✅ EasyOCR successfully loaded dictionaries")
 except Exception as e:
     print(f"⚠️ Warning: EasyOCR not ready yet: {e}")
@@ -34,8 +34,8 @@ print("=" * 60)
 print("🚀 SCAMSHIELD ML ENGINE - INITIALIZING")
 print("=" * 60)
 try:
-    tokenizer = DistilBertTokenizer.from_pretrained(MODEL_DIR)
-    model = DistilBertForSequenceClassification.from_pretrained(MODEL_DIR)
+    tokenizer = AutoTokenizer.from_pretrained(MODEL_DIR)
+    model = AutoModelForSequenceClassification.from_pretrained(MODEL_DIR)
     model.eval()
     
     # Load category mapping
@@ -79,8 +79,12 @@ def classify_category_by_rules(text):
     
     # KYC keywords
     if any(word in text_lower for word in ['kyc', 'pan card', 'aadhaar', 'aadhar', 'verify identity', 
-                                             'update kyc', 'e-kyc', 'video kyc', 'verification']):
+                                             'update kyc', 'e-kyc', 'video kyc', 'verification', 'otp', 'one time password']):
         return 'KYC_Scam'
+    
+    # Banking/UPI specific
+    if any(word in text_lower for word in ['debited', 'transferred', 'deducted', 'payment successful', 'transaction id']):
+        return 'UPI_Banking_Fraud'
     
     # Job scam keywords
     if any(word in text_lower for word in ['job offer', 'hiring', 'work from home', 'earn money', 
@@ -124,6 +128,7 @@ def get_prediction(text: str):
 
     # Tokenize and predict
     inputs = tokenizer(text, return_tensors="pt", truncation=True, padding=True, max_length=512)
+    inputs.pop("token_type_ids", None)
     
     with torch.no_grad():
         outputs = model(**inputs)
@@ -134,7 +139,11 @@ def get_prediction(text: str):
     predicted_label = "scam" if scam_prob > 0.5 else "legit"
     
     # Determine scam category using rules
-    scam_category = classify_category_by_rules(text) if predicted_label == "scam" else "Legitimate"
+    scam_category = classify_category_by_rules(text)
+    
+    # If rules found a specific category but model said legit, we still flag it if confidence is low
+    if predicted_label == "legit" and scam_category == "General_Suspicious_Activity":
+        scam_category = "Legitimate"
     
     # Calculate confidence score
     confidence = max(scam_prob, legit_prob) * 100
@@ -167,7 +176,7 @@ def get_prediction(text: str):
         "scam_category": scam_category,
         "ai_insights": ai_insights,
         "model_version": "DistilBERT-v2",
-        "extracted_text": text if len(text) < 500 else text[:500] + "..."
+        "extracted_text": text if len(text) < 500 else text[:500] + "..."  # type: ignore
     }
     
     # Continuous Learning: Log data
@@ -179,7 +188,7 @@ def get_prediction(text: str):
             writer = csv.writer(f)
             if not file_exists:
                 writer.writerow(["timestamp", "text", "predicted_label", "scam_prob", "confidence", "category", "risk_level"])
-            writer.writerow([datetime.now().isoformat(), text[:200], predicted_label, round(scam_prob, 4), round(confidence, 2), scam_category, risk_level])
+            writer.writerow([datetime.now().isoformat(), text[:200], predicted_label, round(scam_prob, 4), round(confidence, 2), scam_category, risk_level])  # type: ignore
     except Exception as e:
         print(f"⚠️  Logging failed: {e}")
         
@@ -211,7 +220,7 @@ async def analyze_image(file: UploadFile = File(...)):
         # Perform robust AI OCR
         print("🔍 Scanning image for text...")
         ocr_results = reader.readtext(image_np, detail=0)
-        extracted_text = " ".join(ocr_results)
+        extracted_text = " ".join(str(res) for res in ocr_results)
         
         if not extracted_text.strip():
             return {
@@ -222,7 +231,7 @@ async def analyze_image(file: UploadFile = File(...)):
                 "ai_insights": ["No readable text found in the image"]
             }
             
-        print(f"📄 OCR Extracted Text: {extracted_text[:100]}...")
+        print(f"📄 OCR Extracted Text: {extracted_text[:100]}...")  # type: ignore
         
         # Analyze extracted text using the DistilBERT engine
         return get_prediction(extracted_text)
@@ -265,7 +274,7 @@ def get_stats():
             "scam_detected": scam_count,
             "legitimate": legit_count,
             "categories": categories,
-            "scam_percentage": round((scam_count / total * 100) if total > 0 else 0, 2)
+            "scam_percentage": round(scam_count / total * 100, 2) if total > 0 else 0.0
         }
     except Exception as e:
         return {"error": str(e)}

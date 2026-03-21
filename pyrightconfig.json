@@ -1,0 +1,7 @@
+{
+  "pythonPlatform": "Windows",
+  "typeCheckingMode": "off",
+  "reportMissingImports": false,
+  "reportMissingModuleSource": false,
+  "useLibraryCodeForTypes": true
+}

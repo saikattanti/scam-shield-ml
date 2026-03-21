@@ -20,3 +20,19 @@ timestamp,text,predicted_label,scam_prob,confidence,category,risk_level
 2026-03-21T11:36:49.967792,"Iuii +91 You won lottery Rs. Pay Rs fee to 09 Call 9 hereः Iype a 11:34 9999999999 Congratulations! 50,000 registration 50० now. claim 999999 httpilbit lyl Claim claim lottery 98७ message",scam,0.9859,98.59,Lottery_Prize_Scam,Critical
 2026-03-21T12:12:10.926312,"Iuii +91 You won lottery Rs. Pay Rs fee to 09 Call 9 hereः Iype a 11:34 9999999999 Congratulations! 50,000 registration 50० now. claim 999999 httpilbit lyl Claim claim lottery 98७ message",scam,0.9859,98.59,Lottery_Prize_Scam,Critical
 2026-03-21T12:12:11.001198,"Iuii +91 You won lottery Rs. Pay Rs fee to 09 Call 9 hereः Iype a 11:34 9999999999 Congratulations! 50,000 registration 50० now. claim 999999 httpilbit lyl Claim claim lottery 98७ message",scam,0.9859,98.59,Lottery_Prize_Scam,Critical
+2026-03-21T17:01:46.271406,http://192.168.1.55/login/bank,scam,0.9969,99.69,UPI_Banking_Fraud,Critical
+2026-03-21T17:04:24.918447,http://192.168.1.55/login/bank,scam,0.9969,99.69,UPI_Banking_Fraud,Critical
+2026-03-21T17:05:55.176898,"Congratulations! You have won a lottery of Rs. 50,000. Pay Rs. 500 registration fee to claim now. Call 9999999999",scam,0.9985,99.85,Lottery_Prize_Scam,Critical
+2026-03-21T17:07:28.555153,"Congratulations! You have won a lottery of Rs. 50,000. Pay Rs. 500 registration fee to claim now. Call 9999999999",scam,0.9985,99.85,Lottery_Prize_Scam,Critical
+2026-03-21T17:09:36.351215,URGENT! Your SBI account is blocked due to missing KYC. Click here immediately: http://bit.ly/sbi-verify-now to avoid suspension.,scam,0.9979,99.79,UPI_Banking_Fraud,Critical
+2026-03-21T17:12:02.074786,URGENT! Your SBI account is blocked due to missing KYC. Click here immediately: http://bit.ly/sbi-verify-now to avoid suspension.,scam,0.9979,99.79,UPI_Banking_Fraud,Critical
+2026-03-21T17:18:38.173972,URGENT! Your SBI account is blocked due to missing KYC. Click here immediately: http://bit.ly/sbi-verify-now to avoid suspension.,scam,0.9979,99.79,UPI_Banking_Fraud,Critical
+2026-03-21T17:19:35.824260,"Congratulations! You have won a lottery of Rs. 50,000. Pay Rs. 500 registration fee to claim now. Call 9999999999",scam,0.9985,99.85,Lottery_Prize_Scam,Critical
+2026-03-21T17:19:49.254780,आपका खाता ब्लॉक हो गया है। तुरंत KYC अपडेट करें: bit.ly/kyc-urgent,legit,0.0015,99.85,Legitimate,Low
+2026-03-21T17:20:47.472112,आपका खाता ब्लॉक हो गया है। तुरंत KYC अपडेट करें: bit.ly/kyc-urgent,legit,0.0015,99.85,Legitimate,Low
+2026-03-21T17:22:54.461242,"Congratulations! You have won a lottery of Rs. 50,000. Pay Rs. 500 registration fee to claim now. Call 9999999999",scam,0.9985,99.85,Lottery_Prize_Scam,Critical
+2026-03-21T17:32:43.541652,Modi! Modi! Modi! Modi! Modi! Modi! Modi! Modi! Modi! Modi! Modi! Modi! Modi! Modi! Modi! Modi! Modi! Modi! Modi!,legit,0.002,99.8,Legitimate,Low
+2026-03-21T17:39:32.606587,DEAR CUSTOMER YOUR ELECTRICITY POWER WILL BE DISCONNECTED AT 9.30 PM. TONIGHT FROM KSEB OFFICE BECAUSE YOUR PREVIOUS MONTH BILL WAS NOT UPDATED. PLEASE CONTACT OUR OFFICER: 9876543210,scam,0.9984,99.84,Impersonation_Scam,Critical
+2026-03-21T17:40:18.079766,"I sent ₹5,000 via GPay for a camera on OLX but the seller blocked me immediately.",scam,0.9969,99.69,UPI_Banking_Fraud,Critical
+2026-03-21T17:42:10.363429,"Someone called from SBI and asked for my OTP to update KYC. I gave it and ₹12,000 was debited.",legit,0.0132,98.68,Legitimate,Low
+2026-03-21T17:44:26.826478,"I sent ₹5,000 via GPay for a camera on OLX but the seller blocked me immediately.",scam,0.9969,99.69,UPI_Banking_Fraud,Critical
