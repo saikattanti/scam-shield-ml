@@ -36,3 +36,10 @@ timestamp,text,predicted_label,scam_prob,confidence,category,risk_level
 2026-03-21T17:40:18.079766,"I sent ₹5,000 via GPay for a camera on OLX but the seller blocked me immediately.",scam,0.9969,99.69,UPI_Banking_Fraud,Critical
 2026-03-21T17:42:10.363429,"Someone called from SBI and asked for my OTP to update KYC. I gave it and ₹12,000 was debited.",legit,0.0132,98.68,Legitimate,Low
 2026-03-21T17:44:26.826478,"I sent ₹5,000 via GPay for a camera on OLX but the seller blocked me immediately.",scam,0.9969,99.69,UPI_Banking_Fraud,Critical
+2026-03-21T20:22:39.268443,URGENT! Your SBI account is blocked due to missing KYC. Click here immediately: http://bit.ly/sbi-verify-now to avoid suspension.,scam,0.9979,99.79,UPI_Banking_Fraud,Critical
+2026-03-21T20:23:36.808967,URGENT! Your SBI account is blocked due to missing KYC. Click here immediately: http://bit.ly/sbi-verify-now to avoid suspension.,scam,0.9979,99.79,UPI_Banking_Fraud,Critical
+2026-03-21T20:26:37.506551,http://bit.ly/sbi-verify-now,scam,0.9777,97.77,UPI_Banking_Fraud,Critical
+2026-03-21T20:45:24.605248,URGENT! Your SBI account is blocked due to missing KYC. Click here immediately: http://bit.ly/sbi-verify-now to avoid suspension.,scam,0.9979,99.79,UPI_Banking_Fraud,Critical
+2026-03-21T21:32:50.665057,"Hey! We’ve got a small offer going on right now 😊
+Thought you might be interested — want details?",legit,0.0006,99.94,Impersonation_Scam,Low
+2026-03-21T21:42:05.758169,"I sent ₹5,000 via GPay for a camera on OLX but the seller blocked me immediately.",scam,0.9969,99.69,UPI_Banking_Fraud,Critical
