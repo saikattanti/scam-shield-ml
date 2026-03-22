@@ -4,7 +4,7 @@ import requests
 import json
 import asyncio
 
-URL = "http://127.0.0.1:8000/api/analyze"
+URL = "http://127.0.0.1:8000/analyze"
 
 test_messages = [
     "Your SBI account is blocked. Click here to verify KYC immediately.",
@@ -25,7 +25,9 @@ def run_single_inference():
         latencies.append(latency)
         
         data = resp.json()
-        print(f"Message: {msg[:30]}... | Risk: {data.get('risk_score', 'Err')} | {latency:.2f}ms | Using: {data.get('device_used')}")
+        risk = data.get('risk_level', data.get('risk_score', 'Err'))
+        device = data.get('device_used', 'CPU')
+        print(f"Message: {msg[:30]}... | Risk: {risk} | {latency:.2f}ms | Using: {device}")
         
     avg = sum(latencies) / len(latencies)
     print(f"Average Single Inference: {avg:.2f}ms\n")
@@ -67,4 +69,8 @@ if __name__ == "__main__":
     # Check health for memory footprint
     health = requests.get("http://127.0.0.1:8000/health").json()
     print("--- Hardware Analytics ---")
-    print(json.dumps(health['memory_status'], indent=2))
+    mem = health.get('memory_status', {})
+    if mem:
+        print(json.dumps(mem, indent=2))
+    else:
+        print("No memory stats available")

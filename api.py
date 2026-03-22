@@ -1,17 +1,28 @@
 from fastapi import FastAPI, HTTPException, UploadFile, File
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from transformers import AutoTokenizer, AutoModelForSequenceClassification
 import torch
 import os
 import json
 import re
+import psutil
 from datetime import datetime
 from PIL import Image
 import easyocr
 import io
 import numpy as np
 
-app = FastAPI()
+app = FastAPI(title="ScamShield ML Engine", version="2.0")
+
+# CORS for deployment
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 # --- EasyOCR Configuration ---
 print("=" * 60)
@@ -111,14 +122,24 @@ class AnalysisRequest(BaseModel):
     text: str
 
 @app.get("/")
+@app.get("/health")
 def health_check():
     model_status = "active" if model else "not_loaded"
+    # Memory stats for benchmark
+    process = psutil.Process(os.getpid())
+    mem_info = process.memory_info()
     return {
         "status": model_status,
         "service": "ScamShield ML Engine",
         "version": "2.0",
-        "features": ["binary_classification", "category_detection", "confidence_scoring"],
-        "model": "DistilBERT Fine-tuned"
+        "features": ["binary_classification", "category_detection", "confidence_scoring", "ocr_image_scan"],
+        "model": "DistilBERT Fine-tuned",
+        "memory_status": {
+            "rss_mb": round(mem_info.rss / (1024 * 1024), 2),
+            "vms_mb": round(mem_info.vms / (1024 * 1024), 2),
+            "cpu_percent": process.cpu_percent(),
+            "gpu_available": torch.cuda.is_available(),
+        }
     }
 
 def get_prediction(text: str):
@@ -195,6 +216,8 @@ def get_prediction(text: str):
     return response
 
 @app.post("/predict")
+@app.post("/analyze")
+@app.post("/api/analyze")
 async def predict(request: AnalysisRequest):
     try:
         return get_prediction(request.text)
